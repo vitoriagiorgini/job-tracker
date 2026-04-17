@@ -2,6 +2,9 @@
 
 Um sistema full-stack de gerenciamento de candidaturas de emprego com interface **Kanban**, desenvolvido para organizar sua busca por vagas de forma eficiente e visual. Este projeto utiliza o que há de mais moderno no ecossistema Next.js.
 
+<img src="./public/hero-images/hero6.jpg" alt="" width="1200">
+          
+
 
 
 ## 🛠️ Tech Stack

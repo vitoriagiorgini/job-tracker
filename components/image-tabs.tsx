@@ -20,20 +20,20 @@ export default function ImageTabs() {
 
            <div className="relative mx-auto max-w-5xl overflow-hidden rounded-lg border border-gray-200 shadow-lg">
             {activeTab === "organize" && (
-              <Image src="/hero-images/hero1.png" 
+              <Image src="/hero-images/hero4.jpg" 
               alt="Organize Candidaturas"
               width={1200}
               height={800}/>
             )}
            {activeTab === "contratado" && (
-            <Image src="/hero-images/hero2.png" 
+            <Image src="/hero-images/hero5.jpg" 
             alt="Seja Contratado" 
             width={1200} 
             height={800}/>
             )}
 
            {activeTab === "frames" && (
-            <Image src="/hero-images/hero3.png" 
+            <Image src="/hero-images/hero6.jpg" 
             alt="Gerencie os frames" 
             width={1200} 
             height={800}/>
