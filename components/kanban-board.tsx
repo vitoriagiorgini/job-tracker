@@ -119,7 +119,7 @@ function DroppableColumn({
             <DropdownMenuContent align="end">
               <DropdownMenuItem className="text-destructive">
                 <Trash2 className="mr-2 h-4 w-4" />
-                Delete Column
+                Deletar Coluna
               </DropdownMenuItem>
             </DropdownMenuContent>
           </DropdownMenu>

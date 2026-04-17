@@ -6,10 +6,10 @@ const DEFAULT_COLUMNS = [
     name: "Wish List",
     order: 0,
   },
-  { name: "Applied", order: 1 },
-  { name: "Interviewing", order: 2 },
-  { name: "Offer", order: 3 },
-  { name: "Rejected", order: 4 },
+  { name: "Aplicadas", order: 1 },
+  { name: "Em andamento", order: 2 },
+  { name: "Propostas", order: 3 },
+  { name: "Rejeitadas", order: 4 },
 ];
 
 export async function initializeUserBoard(userId: string) {
@@ -17,7 +17,7 @@ export async function initializeUserBoard(userId: string) {
     await connectDB();
 
     // Check if board already exists
-    const existingBoard = await Board.findOne({ userId, name: "Job Hunt" });
+    const existingBoard = await Board.findOne({ userId, name: "Candidaturas de Emprego" });
 
     if (existingBoard) {
       return existingBoard;
@@ -25,7 +25,7 @@ export async function initializeUserBoard(userId: string) {
 
     // Create the board
     const board = await Board.create({
-      name: "Job Hunt",
+      name: "Candidaturas de Emprego",
       userId,
       columns: [],
     });

@@ -22,7 +22,7 @@ export async function createJobApplication(data: JobApplicationData) {
   const session = await getSession();
 
   if (!session?.user) {
-    return { error: "Unauthorized" };
+    return { error: "Não autorizado" };
   }
 
   await connectDB();
@@ -41,7 +41,7 @@ export async function createJobApplication(data: JobApplicationData) {
   } = data;
 
   if (!company || !position || !columnId || !boardId) {
-    return { error: "Missing required fields" };
+    return { error: "Preencha os campos obrigatórios" };
   }
 
   // Verify board ownership
@@ -51,7 +51,7 @@ export async function createJobApplication(data: JobApplicationData) {
   });
 
   if (!board) {
-    return { error: "Board not found" };
+    return { error: "Quadro não encontrado" };
   }
 
   // Verify column belongs to board
@@ -62,7 +62,7 @@ export async function createJobApplication(data: JobApplicationData) {
   });
 
   if (!column) {
-    return { error: "Column not found" };
+    return { error: "Coluna não encontrada" };
   }
 
   const maxOrder = (await JobApplication.findOne({ columnId })
@@ -113,17 +113,17 @@ export async function updateJobApplication(
   const session = await getSession();
 
   if (!session?.user) {
-    return { error: "Unauthorized" };
+    return { error: "Não autorizado" };
   }
 
   const jobApplication = await JobApplication.findById(id);
 
   if (!jobApplication) {
-    return { error: "Job application not found" };
+    return { error: "Candidatura não encontrada" };
   }
 
   if (jobApplication.userId !== session.user.id) {
-    return { error: "Unauthorized" };
+    return { error: "Não autorizado" };
   }
 
   const { columnId, order, ...otherUpdates } = updates;
@@ -239,17 +239,17 @@ export async function deleteJobApplication(id: string) {
   const session = await getSession();
 
   if (!session?.user) {
-    return { error: "Unauthorized" };
+    return { error: "Não autorizado" };
   }
 
   const jobApplication = await JobApplication.findById(id);
 
   if (!jobApplication) {
-    return { error: "Job application not found" };
+    return { error: "Candidatura não encontrada" };
   }
 
   if (jobApplication.userId !== session.user.id) {
-    return { error: "Unauthorized" };
+    return { error: "Não autorizado" };
   }
 
   await Column.findByIdAndUpdate(jobApplication.columnId, {

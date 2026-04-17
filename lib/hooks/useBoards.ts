@@ -82,7 +82,7 @@ export function useBoard(initialBoard?: Board | null) {
         order: newOrder,
       });
     } catch (err) {
-      console.error("Error", err);
+      console.error("Erro", err);
     }
   }
 

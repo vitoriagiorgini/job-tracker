@@ -12,7 +12,7 @@ async function getBoard(userId: string) {
 
   const boardDoc = await Board.findOne({
     userId: userId,
-    name: "Job Hunt",
+    name: "Candidaturas de Emprego",
   }).populate({
     path: "columns",
     populate: {
@@ -39,8 +39,8 @@ async function DashboardPage() {
     <div className="min-h-screen bg-white">
       <div className="container mx-auto p-6">
         <div className="mb-6">
-          <h1 className="text-3xl font-bold text-black">Job Hunt</h1>
-          <p className="text-gray-600">Track your job applications</p>
+          <h1 className="text-3xl font-bold text-black">Candidaturas de Emprego</h1>
+          <p className="text-gray-600">Acompanhe e organize suas candidaturas aqui.</p>
         </div>
         <KanbanBoard board={board} userId={session.user.id} />
       </div>
@@ -50,7 +50,7 @@ async function DashboardPage() {
 
 export default async function Dashboard() {
   return (
-    <Suspense fallback={<p>Loading...</p>}>
+    <Suspense fallback={<p>Carregando...</p>}>
       <DashboardPage />
     </Suspense>
   );

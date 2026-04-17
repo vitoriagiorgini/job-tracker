@@ -40,12 +40,12 @@ export default function SignUp() {
       });
 
       if (result.error) {
-        setError(result.error.message ?? "Failed to sign up");
+        setError(result.error.message ?? "Houve um erro, tente novamente.");
       } else {
         router.push("/dashboard");
       }
     } catch (err) {
-      setError("An unexpected error occurred");
+      setError("Ocorreu um erro ao criar a conta. Por favor, tente novamente.");
     } finally {
       setLoading(false);
     }
@@ -56,10 +56,10 @@ export default function SignUp() {
       <Card className="w-full max-w-md border-gray-200 shadow-lg">
         <CardHeader className="space-y-1">
           <CardTitle className="text-2xl font-bold text-black">
-            Sign Up
+            Cadastre-se
           </CardTitle>
           <CardDescription className="text-gray-600">
-            Create an account to start tracking your job applications
+            Crie uma conta para acompanhar suas candidaturas.
           </CardDescription>
         </CardHeader>
         <form onSubmit={handleSubmit} className="space-y-4">
@@ -71,12 +71,12 @@ export default function SignUp() {
             )}
             <div className="space-y-2">
               <Label htmlFor="name" className="text-gray-700">
-                Name
+                Nome
               </Label>
               <Input
                 id="name"
                 type="text"
-                placeholder="John Doe"
+                placeholder="Seu Nome"
                 value={name}
                 onChange={(e) => setName(e.target.value)}
                 required
@@ -90,7 +90,7 @@ export default function SignUp() {
               <Input
                 id="email"
                 type="email"
-                placeholder="you@example.com"
+                placeholder="seuemail@exemplo.com"
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
                 required
@@ -99,7 +99,7 @@ export default function SignUp() {
             </div>
             <div className="space-y-2">
               <Label htmlFor="password" className="text-gray-700">
-                Password
+                Senha
               </Label>
               <Input
                 id="password"
@@ -118,15 +118,15 @@ export default function SignUp() {
               className="w-full bg-primary hover:bg-primary/90"
               disabled={loading}
             >
-              {loading ? "Creating account..." : "Sign Up"}
+              {loading ? "Criando conta..." : "Cadastre-se"}
             </Button>
             <p className="text-center text-sm text-gray-600">
-              Already have an account?{" "}
+              Já tem uma conta?{" "}
               <Link
                 href="/sign-in"
                 className="font-medium text-primary hover:underline"
               >
-                Sign in
+                Entrar
               </Link>
             </p>
           </CardFooter>

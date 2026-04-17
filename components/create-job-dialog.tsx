@@ -58,7 +58,7 @@ export default function CreateJobApplicationDialog({
         setFormData(INITIAL_FORM_DATA);
         setOpen(false);
       } else {
-        console.error("Failed to create job: ", result.error);
+        console.error("Falha ao criar nova candidatura: ", result.error);
       }
     } catch (err) {
       console.error(err);
@@ -73,19 +73,19 @@ export default function CreateJobApplicationDialog({
           className="w-full mb-4 justify-start text-muted-foreground border-dashed border-2 hover:border-solid hover:bg-muted/50"
         >
           <Plus className="mr-2 h-4 w-4" />
-          Add Job
+          Add Candidatura
         </Button>
       </DialogTrigger>
       <DialogContent className="max-w-2xl">
         <DialogHeader>
-          <DialogTitle>Add Job Application</DialogTitle>
-          <DialogDescription>Track a new job application</DialogDescription>
+          <DialogTitle>Add Nova Candidatura</DialogTitle>
+          <DialogDescription>Acompanhar uma nova candidatura</DialogDescription>
         </DialogHeader>
         <form className="space-y-4" onSubmit={handleSubmit}>
           <div className="space-y-4">
             <div className="grid grid-cols-2 gap-4">
               <div className="space-y-2">
-                <Label htmlFor="company">Company *</Label>
+                <Label htmlFor="company">Empresa *</Label>
                 <Input
                   id="company"
                   required
@@ -96,7 +96,7 @@ export default function CreateJobApplicationDialog({
                 />
               </div>
               <div className="space-y-2">
-                <Label htmlFor="position">Position *</Label>
+                <Label htmlFor="position">Posição *</Label>
                 <Input
                   id="position"
                   required
@@ -109,7 +109,7 @@ export default function CreateJobApplicationDialog({
             </div>
             <div className="grid grid-cols-2 gap-4">
               <div className="space-y-2">
-                <Label htmlFor="location">Location</Label>
+                <Label htmlFor="location">Localização</Label>
                 <Input
                   id="location"
                   value={formData.location}
@@ -119,10 +119,10 @@ export default function CreateJobApplicationDialog({
                 />
               </div>
               <div className="space-y-2">
-                <Label htmlFor="salary">Salary</Label>
+                <Label htmlFor="salary">Salário</Label>
                 <Input
                   id="salary"
-                  placeholder="e.g., $100k - $150k"
+                  placeholder="R$ 2500,00"
                   value={formData.salary}
                   onChange={(e) =>
                     setFormData({ ...formData, salary: e.target.value })
@@ -131,7 +131,7 @@ export default function CreateJobApplicationDialog({
               </div>
             </div>
             <div className="space-y-2">
-              <Label htmlFor="jobUrl">Job URL</Label>
+              <Label htmlFor="jobUrl">URL da Vaga</Label>
               <Input
                 id="jobUrl"
                 type="url"
@@ -143,10 +143,10 @@ export default function CreateJobApplicationDialog({
               />
             </div>
             <div className="space-y-2">
-              <Label htmlFor="tags">Tags (comma-separated)</Label>
+              <Label htmlFor="tags">Tags</Label>
               <Input
                 id="tags"
-                placeholder="React, Tailwind, High Pay"
+                placeholder="Salário Alto, Multinacional, etc."
                 value={formData.tags}
                 onChange={(e) =>
                   setFormData({ ...formData, tags: e.target.value })
@@ -154,11 +154,11 @@ export default function CreateJobApplicationDialog({
               />
             </div>
             <div className="space-y-2">
-              <Label htmlFor="description">Description</Label>
+              <Label htmlFor="description">Descrição</Label>
               <Textarea
                 id="description"
                 rows={3}
-                placeholder="Brief description of the role..."
+                placeholder="Breve descrição da vaga..."
                 value={formData.description}
                 onChange={(e) =>
                   setFormData({ ...formData, description: e.target.value })
@@ -166,7 +166,7 @@ export default function CreateJobApplicationDialog({
               />
             </div>
             <div className="space-y-2">
-              <Label htmlFor="notes">Notes</Label>
+              <Label htmlFor="notes">Comentários</Label>
               <Textarea
                 id="notes"
                 rows={4}
@@ -184,9 +184,9 @@ export default function CreateJobApplicationDialog({
               variant="outline"
               onClick={() => setOpen(false)}
             >
-              Cancel
+              Cancelar
             </Button>
-            <Button type="submit">Add Application</Button>
+            <Button type="submit">Add Nova Candidatura</Button>
           </DialogFooter>
         </form>
       </DialogContent>

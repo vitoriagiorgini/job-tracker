@@ -14,11 +14,11 @@ export default function SignOutButton() {
         if (result.data) {
           router.push("/sign-in");
         } else {
-          alert("Error signing out");
+          alert("Erro ao sair da conta. Tente novamente.");
         }
       }}
     >
-      Log Out
+      Sair
     </DropdownMenuItem>
   );
 }

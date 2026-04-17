@@ -157,22 +157,22 @@ async function seed() {
   }
 
   try {
-    console.log("🌱 Starting seed process...");
-    console.log(`📋 Seeding data for user ID: ${USER_ID}`);
+    console.log("🌱 Iniciando processo de seed...");
+    console.log(`📋 Adicionando dados para o usuário ID: ${USER_ID}`);
 
     await connectDB();
-    console.log("✅ Connected to database");
+    console.log("✅ Conectado ao banco de dados");
 
     // Find the user's board
-    let board = await Board.findOne({ userId: USER_ID, name: "Job Hunt" });
+    let board = await Board.findOne({ userId: USER_ID, name: "Canditaturas de Emprego" });
 
     if (!board) {
-      console.log("⚠️  Board not found. Creating board...");
+      console.log("⚠️  Quadro não encontrado. Criando quadro...");
       const { initializeUserBoard } = await import("../lib/init-user-board");
       board = await initializeUserBoard(USER_ID);
-      console.log("✅ Board created");
+      console.log("✅ Quadro criado");
     } else {
-      console.log("✅ Board found");
+      console.log("✅ Quadro encontrado");
     }
 
     // Get all columns
@@ -183,7 +183,7 @@ async function seed() {
 
     if (columns.length === 0) {
       console.error(
-        "❌ No columns found. Please ensure the board has default columns."
+        "❌ Nenhuma coluna encontrada. Por favor, certifique-se de que o quadro tenha colunas padrão."
       );
       process.exit(1);
     }
@@ -198,7 +198,7 @@ async function seed() {
     const existingJobs = await JobApplication.find({ userId: USER_ID });
     if (existingJobs.length > 0) {
       console.log(
-        `🗑️  Deleting ${existingJobs.length} existing job applications...`
+        `🗑️  Deletando ${existingJobs.length} candidaturas existentes...`
       );
       await JobApplication.deleteMany({ userId: USER_ID });
 
@@ -223,7 +223,7 @@ async function seed() {
     for (const [columnName, jobs] of Object.entries(jobsByColumn)) {
       const columnId = columnMap[columnName];
       if (!columnId) {
-        console.warn(`⚠️  Column "${columnName}" not found, skipping...`);
+        console.warn(`⚠️  Coluna "${columnName}" não encontrada, pulando...`);
         continue;
       }
 
@@ -252,17 +252,17 @@ async function seed() {
       }
 
       await column.save();
-      console.log(`✅ Added ${jobs.length} jobs to "${columnName}" column`);
+      console.log(`✅ Adicionado ${jobs.length} vagas à coluna "${columnName}"`);
     }
 
-    console.log(`\n🎉 Seed completed successfully!`);
-    console.log(`📊 Created ${totalCreated} job applications`);
-    console.log(`📋 Board: ${board.name}`);
-    console.log(`👤 User ID: ${USER_ID}`);
+    console.log(`\n🎉 Seed completa com sucesso`);
+    console.log(`📊 Criadas ${totalCreated} candidaturas`);
+    console.log(`📋 Quadro: ${board.name}`);
+    console.log(`👤 ID do Usuário: ${USER_ID}`);
 
     process.exit(0);
   } catch (error) {
-    console.error("❌ Error seeding database:", error);
+    console.error("❌ Erro ao seedar banco de dados:", error);
     process.exit(1);
   }
 }

@@ -74,12 +74,12 @@ export default function Navbar() {
                   variant="ghost"
                   className="text-gray-700 hover:text-black"
                 >
-                  Log In
+                  Entrar
                 </Button>
               </Link>
               <Link href="/sign-up">
                 <Button className="bg-primary hover:bg-primary/90">
-                  Start for free
+                 Cadastre-se de graça agora
                 </Button>
               </Link>
             </>
